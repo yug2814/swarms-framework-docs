@@ -84,7 +84,9 @@ def run(self, task: str)
 
 **Returns:** The conversation formatted according to `output_type`. With the default `"final"`, this is the aggregator's report as a string.
 
-**Raises:** `EvaluationError` if any step fails, including a single dimension's judge. The error message names the failing dimension.
+**Raises:**
+- `ValueError`: If `task` is `None`, empty, or contains only whitespace. No judge runs
+- `EvaluationError`: If any step fails, including a single dimension's judge. The error message names the failing dimension
 
 **Process flow:**
 1. Clears the conversation and records the task as a `User` message, so each run starts fresh
@@ -107,7 +109,7 @@ async def arun(self, task: str, max_concurrency: Optional[int] = None)
 **Returns:** The conversation formatted according to `output_type`, as `run()` returns. Judge entries are recorded in dimension order, not the order the judges finished.
 
 **Raises:**
-- `ValueError`: If `max_concurrency` is less than `1`
+- `ValueError`: If `max_concurrency` is less than `1`, or `task` is `None`, empty, or contains only whitespace
 - `EvaluationError`: If any judge or the aggregator fails. The message names the failing dimension
 
 ```python

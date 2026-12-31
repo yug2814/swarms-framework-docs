@@ -110,7 +110,7 @@ Agents are awaited on one event loop, so a call through the built-in LiteLLM cli
 Each call starts with a fresh conversation and calls `reset()` on every `Agent`, so a reused workflow neither sends earlier tasks to the model nor returns them. Each agent's final answer is recorded, not its whole transcript, and answers are collected in the order of `agents`, not completion order. With `on_error="store"`, a failed agent is recorded with `"Error: ..."` as its content, under the role `"<agent_name> (failed)"`. With `autosave=True`, the conversation is saved after the run, even when it fails.
 
 <ParamField path="task" type="str" required>
-  The task to be executed by all agents
+  The task to be executed by all agents. `None`, an empty string, or only whitespace raises `ValueError` before any agent starts, whatever `on_error` is.
 </ParamField>
 
 <ParamField path="img" type="Optional[str]" default="None">

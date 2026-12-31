@@ -97,7 +97,7 @@ def run(self, task: str, *args, **kwargs) -> Union[str, dict, list]
 
 **Returns:** the task result formatted per `output_type`.
 
-**Raises:** re-raises any exception thrown by an agent during execution.
+**Raises:** `ValueError` if `task` is `None`, empty, or contains only whitespace, before any agent runs. Re-raises any exception thrown by an agent during execution.
 
 ---
 
